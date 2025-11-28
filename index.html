@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Sales Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="navbar">
+    <h1>Daily Sales Tracker</h1>
+    <!-- <button id="modeToggle" class="toggle-btn">🌙</button> -->
+  </nav>
+
+  <div class="container">
+
+    <!-- INPUT SECTION -->
+    <div class="input-box">
+      <label>Select Item (Data Bundle):</label>
+      <select id="itemSelect">
+        <option value="" disabled selected>Select Item</option>
+        <option value="1">1GB</option>
+        <option value="2">2GB</option>
+        <option value="3">3GB</option>
+        <option value="4">4GB</option>
+        <option value="5">5GB</option>
+        <option value="6">6GB</option>
+        <option value="7">7GB</option>
+        <option value="8">8GB</option>
+        <option value="10">10GB</option>
+        <option value="15">15GB</option>
+        <option value="20">20GB</option>
+        <option value="25">25GB</option>
+        <option value="30">30GB</option>
+        <option value="40">40GB</option>
+        <option value="50">50GB</option>
+        <option value="100">100GB</option>
+      </select>
+
+      <label>Selling Price (GHS):</label>
+      <input type="number" id="priceInput" placeholder="Enter selling price" step="0.01" />
+
+      <button id="addBtn" class="blue-btn">Add Sale</button>
+      <button id="exportBtn" class="yellow-btn">📄 Export Excel</button>
+      <button id="clearBtn" class="red-btn">🗑 Clear Sales</button>
+    </div>
+
+    <!-- SALES LIST -->
+    <h2>Sales List</h2>
+    <ul id="salesList"></ul>
+
+    <!-- TOTALS -->
+    <div class="totals">
+      <h3>Total Sales: GHS <span id="totalAmount">0.00</span></h3>
+      <h3>Total Profit: GHS <span id="profitAmount">0.00</span></h3>
+    </div>
+
+  </div>
+
+
+  
+<script src="script.js"></script>
+</body>
+</html>

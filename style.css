@@ -90,13 +90,17 @@ button {
   transition: 0.3s ease;
 }
 
-.blue-btn { background: var(--blue); }
+.blue-btn { 
+  background: rgb(46, 46, 231); }
 .blue-btn:hover { opacity: 0.8; }
 
-.yellow-btn { background: var(--yellow); color: #333; }
+.yellow-btn { 
+  background: yellow; 
+  color: #333; 
+}
 .yellow-btn:hover { opacity: 0.8; }
 
-.red-btn { background: var(--red); }
+.red-btn { background: rgb(223, 35, 186); }
 .red-btn:hover { opacity: 0.8; }
 
 /* === SALES CARDS === */

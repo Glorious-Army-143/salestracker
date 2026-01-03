@@ -1,3 +1,9 @@
+const DAILY_REPORT_KEY = "daily_reports_v1";
+const MONTHLY_REPORT_KEY = "monthly_reports_v1";
+
+let dailyReports = JSON.parse(localStorage.getItem(DAILY_REPORT_KEY)) || {};
+let monthlyReports = JSON.parse(localStorage.getItem(MONTHLY_REPORT_KEY)) || {};
+
 let totalSales = 0;
 let totalProfit = 0;
 
@@ -87,7 +93,7 @@ function addSale() {
   const profit = profitMap[item];
 
   if (!item) {
-    alart("Please select a data bundle");
+    alert("Please select a data bundle");
     return;
   }
 
@@ -149,7 +155,10 @@ itemSelect.addEventListener("input", () => {
 
 // Clear all
 clearBtn.addEventListener("click", () => {
-  if (!confirm("Clear today's sales?")) return;
+  if (!confirm("Have you saved today's report?")) 
+  
+    return;
+  
   sales = [];
   salesList.innerHTML = "";
   updateTotals();
@@ -173,30 +182,88 @@ exportBtn.addEventListener("click", () => {
 
 // Daily report
 dailyReportBtn.addEventListener("click", () => {
+  const today = getToday();
+
+  if (sales.length === 0) {
+    alert("No sales to save today");
+    return;
+  }
+
+  dailyReports[today] = {
+    date: today,
+    totalSales: totalSales,
+    totalProfit: totalProfit,
+    totalCost: totalSales - totalProfit,
+    itemsSold: sales.length
+  };
+
+  localStorage.setItem(DAILY_REPORT_KEY, JSON.stringify(dailyReports));
+
   reportBox.innerHTML = `
-    <h3>Daily Report</h3>
+    <h3>✅ Daily Report Saved</h3>
+    <p>Date: ${today}</p>
     <p>Total Sales: GHS ${totalSales.toFixed(2)}</p>
     <p>Total Profit: GHS ${totalProfit.toFixed(2)}</p>
+    <p>Total Cost: GHS ${(totalSales - totalProfit).toFixed(2)}</p>
     <p>Items Sold: ${sales.length}</p>
   `;
 });
 
+
 // Monthly summary
 monthlyReportBtn.addEventListener("click", () => {
-  let monthTotalSales = 0;
-  let monthTotalProfit = 0;
+  const month = getMonth();
 
-  sales.forEach(s => {
-    monthTotalSales += s.price;
-    monthTotalProfit += s.profit;
+  let monthSales = 0;
+  let monthProfit = 0;
+  let monthCost = 0;
+  let items = 0;
+
+  Object.values(dailyReports).forEach(r => {
+    if (r.date.startsWith(month)) {
+      monthSales += r.totalSales;
+      monthProfit += r.totalProfit;
+      monthCost += r.totalCost;
+      items += r.itemsSold;
+    }
   });
 
+  if (monthSales === 0) {
+    alert("No daily reports saved for this month");
+    return;
+  }
+
+  monthlyReports[month] = {
+    month,
+    totalSales: monthSales,
+    totalProfit: monthProfit,
+    totalCost: monthCost,
+    itemsSold: items
+  };
+
+  localStorage.setItem(MONTHLY_REPORT_KEY, JSON.stringify(monthlyReports));
+
   reportBox.innerHTML = `
-    <h3>Monthly Summary</h3>
-    <p>Total Sales: GHS ${monthTotalSales.toFixed(2)}</p>
-    <p>Total Profit: GHS ${monthTotalProfit.toFixed(2)}</p>
+    <h3>📅 Monthly Report Saved</h3>
+    <p>Month: ${month}</p>
+    <p>Total Sales: GHS ${monthSales.toFixed(2)}</p>
+    <p>Total Profit: GHS ${monthProfit.toFixed(2)}</p>
+    <p>Total Cost: GHS ${monthCost.toFixed(2)}</p>
+    <p>Items Sold: ${items}</p>
   `;
 });
+
+
+// GETTING DATES
+function getToday() {
+  return new Date().toISOString().split("T")[0]; // YYYY-MM-DD
+}
+
+function getMonth() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; // YYYY-MM
+}
+
 
 // DARK MODE TOGGLE
 // const modeToggle = document.getElementById("modeToggle");

@@ -3,6 +3,7 @@ let totalProfit = 0;
 
 // Profit per item
 const profitMap = {
+  "500": 0.72,
   "1": 1.45, 
   "2": 1.90,
    "3": 2.56, 
@@ -85,6 +86,11 @@ function addSale() {
   const price = parseFloat(priceInput.value);
   const profit = profitMap[item];
 
+  if (!item) {
+    alart("Please select a data bundle");
+    return;
+  }
+
   if (!price) {
     alert("Enter a valid price");
     return;
@@ -104,6 +110,7 @@ function addSale() {
   saveToStorage();
 
   priceInput.value = "";
+  itemSelect.selectedIndex = 0;
 }
 
 addBtn.addEventListener("click", addSale);
@@ -111,6 +118,7 @@ priceInput.addEventListener("keydown", e => e.key === "Enter" && addSale());
 
 // Auto-fill price = default value per item (you can change defaults)
 const defaultPrices = {
+  "500": 3,
   "1": 6, 
   "2": 11, 
   "3": 16, 
